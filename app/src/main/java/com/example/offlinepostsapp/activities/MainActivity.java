@@ -11,6 +11,7 @@ import android.widget.ListView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.Toolbar;
 
 import com.example.offlinepostsapp.R;
 import com.example.offlinepostsapp.database.DatabaseHelper;
@@ -27,17 +28,23 @@ import retrofit2.Response;
 
 public class MainActivity extends BaseActivity {
 
-    DatabaseHelper dbHelper;
-    ListView listView;
+    private DatabaseHelper dbHelper;
+    private ListView listView;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // ✅ TOOLBAR (REQUIRED FOR MENU)
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+
+        // Init DB & ListView
         dbHelper = new DatabaseHelper(this);
         listView = findViewById(R.id.listViewPosts);
 
+        // Internet check
         if (isNetworkAvailable()) {
             fetchPosts();
         } else {
@@ -45,6 +52,7 @@ public class MainActivity extends BaseActivity {
         }
     }
 
+    // ================= INTERNET CHECK =================
     private boolean isNetworkAvailable() {
         ConnectivityManager cm =
                 (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
@@ -52,6 +60,7 @@ public class MainActivity extends BaseActivity {
         return net != null && net.isConnected();
     }
 
+    // ================= FETCH FROM API =================
     private void fetchPosts() {
 
         ApiService api = RetrofitClient.getClient().create(ApiService.class);
@@ -65,11 +74,15 @@ public class MainActivity extends BaseActivity {
                     dbHelper.deleteAllPosts();
 
                     for (Post p : response.body()) {
-                        dbHelper.insertPost(p.getId(), p.getTitle(), p.getBody());
+                        dbHelper.insertPost(
+                                p.getId(),
+                                p.getTitle(),
+                                p.getBody()
+                        );
                     }
 
                     Toast.makeText(MainActivity.this,
-                            "Data saved locally",
+                            "Online data saved locally",
                             Toast.LENGTH_SHORT).show();
 
                     loadOffline();
@@ -78,11 +91,15 @@ public class MainActivity extends BaseActivity {
 
             @Override
             public void onFailure(Call<List<Post>> call, Throwable t) {
+                Toast.makeText(MainActivity.this,
+                        "Network error. Loading offline data",
+                        Toast.LENGTH_SHORT).show();
                 loadOffline();
             }
         });
     }
 
+    // ================= LOAD FROM SQLITE =================
     private void loadOffline() {
 
         List<String> posts = dbHelper.getAllPosts();
@@ -96,7 +113,7 @@ public class MainActivity extends BaseActivity {
         listView.setAdapter(adapter);
     }
 
-    // ---------- MENU ----------
+    // ================= OPTIONS MENU =================
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
@@ -107,23 +124,24 @@ public class MainActivity extends BaseActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
 
         PrefManager pref = new PrefManager(this);
+        int id = item.getItemId();
 
-        if (item.getItemId() == R.id.menu_light) {
+        if (id == R.id.menu_light) {
             pref.setTheme("light");
             recreate();
             return true;
 
-        } else if (item.getItemId() == R.id.menu_dark) {
+        } else if (id == R.id.menu_dark) {
             pref.setTheme("dark");
             recreate();
             return true;
 
-        } else if (item.getItemId() == R.id.menu_blue) {
+        } else if (id == R.id.menu_blue) {
             pref.setTheme("blue");
             recreate();
             return true;
 
-        } else if (item.getItemId() == R.id.menu_logout) {
+        } else if (id == R.id.menu_logout) {
             pref.setLoggedIn(false);
             startActivity(new Intent(this, LoginActivity.class));
             finish();

@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <!-- LIGHT THEME COLORS -->
+    <color name="light_primary">#2E7D32</color>     <!-- Dark Green -->
+    <color name="light_secondary">#81C784</color>   <!-- Light Green -->
+    <color name="light_bg">#FFFFFF</color>
+    <color name="light_text">#212121</color>
+
+    <!-- DARK THEME COLORS -->
+    <color name="dark_primary">#121212</color>
+    <color name="dark_secondary">#1F1F1F</color>
+    <color name="dark_bg">#000000</color>
+    <color name="dark_text">#FFFFFF</color>
+
+    <!-- BLUE THEME COLORS -->
+    <color name="blue_primary">#0D47A1</color>
+    <color name="blue_secondary">#1976D2</color>
+    <color name="blue_bg">#E3F2FD</color>
+    <color name="blue_text">#0D47A1</color>
+
 </resources>

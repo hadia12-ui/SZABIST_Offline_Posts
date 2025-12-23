@@ -1,25 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- LIGHT THEME -->
-    <style name="Theme.OfflinePostsApp.Light"
-        parent="Theme.Material3.Light">
-        <item name="colorPrimary">#2196F3</item>
-        <item name="colorSecondary">#03DAC5</item>
+    <!-- DEFAULT / LIGHT THEME -->
+    <style name="Theme.OfflinePostsApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/light_primary</item>
+        <item name="colorSecondary">@color/light_secondary</item>
+        <item name="android:windowBackground">@color/light_bg</item>
+        <item name="android:textColor">@color/light_text</item>
     </style>
 
     <!-- DARK THEME -->
-    <style name="Theme.OfflinePostsApp.Dark"
-        parent="Theme.Material3.Dark">
-        <item name="colorPrimary">#121212</item>
-        <item name="colorSecondary">#BB86FC</item>
+    <style name="Theme.OfflinePostsApp.Dark" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/dark_primary</item>
+        <item name="colorSecondary">@color/dark_secondary</item>
+        <item name="android:windowBackground">@color/dark_bg</item>
+        <item name="android:textColor">@color/dark_text</item>
     </style>
 
     <!-- CUSTOM BLUE THEME -->
-    <style name="Theme.OfflinePostsApp.Blue"
-        parent="Theme.Material3.Light">
-        <item name="colorPrimary">#1565C0</item>
-        <item name="colorSecondary">#03A9F4</item>
+    <style name="Theme.OfflinePostsApp.Blue" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/blue_primary</item>
+        <item name="colorSecondary">@color/blue_secondary</item>
+        <item name="android:windowBackground">@color/blue_bg</item>
+        <item name="android:textColor">@color/blue_text</item>
     </style>
 
 </resources>

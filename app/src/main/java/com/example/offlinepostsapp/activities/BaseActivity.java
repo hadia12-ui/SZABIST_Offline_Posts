@@ -13,20 +13,19 @@ public class BaseActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
 
-        PrefManager pref = new PrefManager(this);
+        // Apply saved theme BEFORE super.onCreate()
+        PrefManager prefManager = new PrefManager(this);
+        String selectedTheme = prefManager.getTheme();
 
-        switch (pref.getTheme()) {
-            case "dark":
-                setTheme(R.style.Theme_OfflinePostsApp_Dark);
-                break;
+        if ("dark".equals(selectedTheme)) {
+            setTheme(R.style.Theme_OfflinePostsApp_Dark);
 
-            case "blue":
-                setTheme(R.style.Theme_OfflinePostsApp_Blue);
-                break;
+        } else if ("blue".equals(selectedTheme)) {
+            setTheme(R.style.Theme_OfflinePostsApp_Blue);
 
-            default:
-                setTheme(R.style.Theme_OfflinePostsApp_Light);
-                break;
+        } else {
+            // Default / Light theme
+            setTheme(R.style.Theme_OfflinePostsApp);
         }
 
         super.onCreate(savedInstanceState);
